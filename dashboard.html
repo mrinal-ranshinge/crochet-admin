@@ -725,6 +725,20 @@ function logout() {
 
         </div>
 
+
+        <div class="chart-box">
+
+            <div class="chart-header">
+                <h3>Stall vs Online Sales</h3>
+                <p>Total sales (₹) by purchase mode</p>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="modeChart"></canvas>
+            </div>
+
+        </div>
+
     </div>
 
 </main>
@@ -990,6 +1004,27 @@ function updateCharts(data) {
         topCustomersByValue.map(c => Number(c.amount) || 0),
 
         "#a18af1",
+
+        "currency"
+
+    ));
+
+
+    // Stall vs Online
+    const modeData = data.salesByMode || {};
+
+    charts.push(createChart(
+
+        "modeChart",
+
+        ["Stall", "Online"],
+
+        [
+            Number(modeData.Stall && modeData.Stall.sales) || 0,
+            Number(modeData.Online && modeData.Online.sales) || 0
+        ],
+
+        ["#e08fb0", "#3999dc"],
 
         "currency"
 
